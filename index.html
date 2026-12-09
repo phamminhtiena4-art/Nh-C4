@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chư Bluk - Viên ngọc núi lửa Tây Nguyên</title>
+
+<style>
+:root {
+    --pink: #ffdce5;
+    --peach: #ffcfb8;
+    --yellow: #fff0b8;
+    --mint: #d5f2df;
+    --blue: #d9efff;
+    --purple: #e8ddff;
+    --cream: #fffaf1;
+    --brown: #65504c;
+    --orange: #f49b72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* THANH MENU */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,250,241,0.95);
+    backdrop-filter: blur(12px);
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #c9a99b30;
+}
+
+.logo {
+    color: #e78d78;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ed967b;
+}
+
+/* BANNER */
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+
+    background:
+    linear-gradient(
+        rgba(255,231,215,.45),
+        rgba(255,247,226,.55)
+    ),
+    url("https://cdn.tcdulichtphcm.vn/upload/1-2022/images/2022-02-16/1644987752-picture-124-1644987629-825-width1600height1066.jpg")
+    center/cover no-repeat;
+}
+
+.hero-content {
+    background: rgba(255,250,241,.88);
+    padding: 45px 35px;
+    border-radius: 30px;
+    max-width: 750px;
+    box-shadow: 0 10px 40px #795d4c30;
+    animation: appear 1.2s ease;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    color: #df896f;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--yellow);
+    padding: 7px 18px;
+    border-radius: 30px;
+    color: #a87b50;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: #f3a48b;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #e98c79;
+    transform: translateY(-4px);
+}
+
+/* NỘI DUNG */
+section {
+    padding: 85px 9%;
+}
+
+.section-title {
+    text-align: center;
+    color: #df917e;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #a58d80;
+}
+
+.intro-text {
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+    font-size: 17px;
+}
+
+.highlight {
+    color: #e68e75;
+    font-weight: bold;
+}
+
+/* THẺ THÔNG TIN */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    padding: 30px 25px;
+    border-radius: 25px;
+    transition: .3s;
+    box-shadow: 0 5px 20px #8b71651a;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #8b716530;
+}
+
+.card:nth-child(1) {
+    background: var(--pink);
+}
+
+.card:nth-child(2) {
+    background: var(--mint);
+}
+
+.card:nth-child(3) {
+    background: var(--blue);
+}
+
+.card:nth-child(4) {
+    background: var(--purple);
+}
+
+.card h3 {
+    color: #9b7269;
+    margin-bottom: 10px;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* ĐỊA CHẤT */
+.geology {
+    background: #fff0e7;
+}
+
+.geology-item {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.number {
+    min-width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+/* HÌNH ẢNH */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.photo {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #a98b7920;
+    transition: .3s;
+}
+
+.photo:hover {
+    transform: translateY(-6px);
+}
+
+.photo img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo p {
+    padding: 16px;
+    text-align: center;
+    font-weight: bold;
+    color: #b47d70;
+}
+
+.photo small {
+    display: block;
+    text-align: center;
+    padding: 0 12px 15px;
+    color: #9d8c83;
+}
+
+/* KHÁM PHÁ */
+.discovery {
+    background: var(--mint);
+}
+
+.discovery-box {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+}
+
+/* BẢN ĐỒ */
+.map-section {
+    background: var(--blue);
+    text-align: center;
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 25px;
+    margin-top: 25px;
+}
+
+/* BẢO TỒN */
+.protect {
+    background: var(--purple);
+    text-align: center;
+}
+
+.protect-text {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* FOOTER */
+footer {
+    background: #f5dcd5;
+    text-align: center;
+    padding: 35px 15px;
+    color: #896e66;
+}
+
+footer strong {
+    color: #db8b77;
+}
+
+/* HIỆU ỨNG */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero-content {
+        padding: 30px 20px;
+    }
+
+    .geology-item {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<header>
+    <div class="logo"> CHƯ BLUK</div>
+
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#geology">Địa chất</a>
+        <a href="#gallery">Thư viện ảnh</a>
+        <a href="#discovery">Khám phá</a>
+        <a href="#map">Bản đồ</a>
+        <a href="#protect">Bảo tồn</a>
+    </nav>
+</header>
+
+<!-- BANNER -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag"> KHÁM PHÁ VẺ ĐẸP TÂY NGUYÊN</div>
+
+        <h1>NÚI LỬA<br>CHƯ BLUK</h1>
+
+        <p>
+            Nơi những dòng dung nham cổ xưa kể lại câu chuyện
+            kỳ diệu của thiên nhiên, tạo nên hệ thống hang động
+            núi lửa độc đáo giữa đại ngàn Tây Nguyên.
+        </p>
+
+        <a href="#about" class="btn">Khám phá ngay </a>
+    </div>
+</div>
+
+<!-- GIỚI THIỆU -->
+<section id="about">
+
+    <h2 class="section-title"> CHÀO MỪNG ĐẾN CHƯ BLUK</h2>
+
+    <p class="subtitle">
+        Một kỳ quan địa chất độc đáo của vùng đất Tây Nguyên
+    </p>
+
+    <div class="intro-text">
+        <p>
+            <strong>Chư B'Luk</strong> là núi lửa nằm trong khu vực
+            Krông Nô, tỉnh Đắk Nông trước đây, nay thuộc tỉnh
+            Lâm Đồng. Nơi đây nổi tiếng với hệ thống hang động
+            núi lửa được hình thành từ những dòng dung nham
+            nóng chảy trong quá khứ.
+        </p>
+
+        <p style="margin-top:20px">
+            Không chỉ sở hữu cảnh quan thiên nhiên hoang sơ,
+            Chư Bluk còn chứa đựng những giá trị đặc biệt về
+            địa chất, sinh học và khảo cổ học, góp phần làm
+            nên nét độc đáo của Công viên địa chất toàn cầu
+            UNESCO Đắk Nông.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon"></div>
+            <h3>Vị trí địa lý</h3>
+            <p>
+                Khu vực Krông Nô, phía Tây tỉnh Lâm Đồng
+                (Đắk Nông trước đây).
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon"></div>
+            <h3>Núi lửa cổ</h3>
+            <p>
+                Ghi dấu hoạt động phun trào dung nham
+                trong lịch sử địa chất.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon"></div>
+            <h3>Hang động</h3>
+            <p>
+                Hệ thống hang động dung nham với nhiều
+                cấu trúc tự nhiên độc đáo.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon"></div>
+            <h3>Giá trị di sản</h3>
+            <p>
+                Có giá trị nổi bật về địa chất,
+                sinh học và khảo cổ học.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ĐỊA CHẤT -->
+<section class="geology" id="geology">
+
+    <h2 class="section-title"> BÍ MẬT HÌNH THÀNH</h2>
+
+    <p class="subtitle">
+        Hành trình từ dòng dung nham đến hang động kỳ vĩ
+    </p>
+
+    <div class="geology-item">
+        <div class="number">1</div>
+        <div>
+            <h3>Hoạt động phun trào</h3>
+            <p>
+                Dung nham nóng chảy từ núi lửa phun ra
+                và di chuyển trên bề mặt địa hình.
+            </p>
+        </div>
+    </div>
+
+    <div class="geology-item">
+        <div class="number">2</div>
+        <div>
+            <h3>Dung nham nguội dần</h3>
+            <p>
+                Lớp dung nham bên ngoài nguội và đông cứng,
+                trong khi phần dung nham bên trong vẫn tiếp tục chảy.
+            </p>
+        </div>
+    </div>
+
+    <div class="geology-item">
+        <div class="number">3</div>
+        <div>
+            <h3>Hình thành đường ống dung nham</h3>
+            <p>
+                Khi dung nham bên trong thoát đi,
+                các khoảng trống dạng đường ống được giữ lại,
+                tạo nên hang động núi lửa.
+            </p>
+        </div>
+    </div>
+
+    <div class="geology-item">
+        <div class="number">4</div>
+        <div>
+            <h3>Di sản địa chất ngày nay</h3>
+            <p>
+                Qua thời gian, các hang động trở thành
+                những dấu tích tự nhiên quý giá, giúp con người
+                nghiên cứu lịch sử hình thành Trái Đất.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- THƯ VIỆN ẢNH -->
+<section id="gallery">
+
+    <h2 class="section-title"> THƯ VIỆN ẢNH CHƯ BLUK</h2>
+
+    <p class="subtitle">
+        Vẻ đẹp có thật của hệ thống hang động núi lửa
+    </p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img
+            src="https://cdn.tcdulichtphcm.vn/upload/1-2022/images/2022-02-16/1644987752-picture-124-1644987629-825-width1600height1066.jpg"
+            alt="Hang động Chư Bluk">
+            <p>Ánh sáng trong lòng hang</p>
+            <small>Hang động núi lửa Chư Bluk</small>
+        </div>
+
+        <div class="photo">
+            <img
+            src="https://tieudaotu.com/wp-content/uploads/2021/01/hang-c8-nui-lua-chu-bluk-dak-nong-800x450.jpg"
+            alt="Hang C8 Chư Bluk">
+            <p>Khám phá hang C8</p>
+            <small>Hệ thống hang dung nham</small>
+        </div>
+
+        <div class="photo">
+            <img
+            src="https://bizweb.dktcdn.net/100/006/093/files/anh-7-large-1508402248-7c36d502-aaac-4d64-a7aa-94b3c1e1cefb.jpg?v=1559269450492"
+            alt="Hang động dung nham">
+            <p>Vòm hang dung nham</p>
+            <small>Cấu trúc đá bazan tự nhiên</small>
+        </div>
+
+        <div class="photo">
+            <img
+            src="https://cdn.petrotimes.vn/stores/news_dataimages/2023/102023/24/14/hang-dong-nui-lua-chu-bluk20231024143207.jpg?rt=20231024143208"
+            alt="Cửa hang Chư Bluk">
+            <p>Thiên nhiên bên cửa hang</p>
+            <small>Cảnh quan hang động núi lửa</small>
+        </div>
+
+        <div class="photo">
+            <img
+            src="https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2024/5/29/chu-bluk-volcanic-cave-a-paradise-for-trekking-enthusiasts-bd914611e1e04e99860e2cb770fd25d5-1570.jpg?s=2i4XOHnzxjFTzlp0X1z8Pg&width=0"
+            alt="Khám phá hang núi lửa">
+            <p>Hành trình khám phá</p>
+            <small>Hang động núi lửa Krông Nô</small>
+        </div>
+
+        <div class="photo">
+            <img
+            src="https://media.vov.vn/sites/default/files/styles/large/public/2022-01/volcanic_cave_9.jpg"
+            alt="Bên trong hang động">
+            <p>Không gian hang động</p>
+            <small>Dấu tích dung nham cổ xưa</small>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px;font-size:13px;color:#a58d80">
+        Ảnh tham khảo từ các bài viết về hệ thống hang động
+        núi lửa Chư B'Luk.
+    </p>
+</section>
+
+<!-- KHÁM PHÁ -->
+<section class="discovery" id="discovery">
+
+    <h2 class="section-title"> HÀNH TRÌNH KHÁM PHÁ</h2>
+
+    <p class="subtitle">
+        Những điều thú vị đang chờ bạn tìm hiểu
+    </p>
+
+    <div class="discovery-box">
+
+        <h3> Vẻ đẹp thiên nhiên</h3>
+        <p>
+            Những khối đá bazan, thảm thực vật xanh mát
+            và không gian hoang sơ tạo nên cảnh sắc
+            đặc trưng của vùng núi lửa Krông Nô.
+        </p>
+
+        <br>
+
+        <h3>🪨 Khám phá địa chất</h3>
+        <p>
+            Các ngấn dung nham, cấu trúc vách đá và
+            đường ống dung nham là những dấu tích
+            quý giá giúp giải mã hoạt động núi lửa.
+        </p>
+
+        <br>
+
+        <h3> Giá trị khảo cổ</h3>
+        <p>
+            Một số hang động trong hệ thống Krông Nô
+            lưu giữ dấu tích hoạt động của con người
+            tiền sử, góp phần làm phong phú giá trị
+            văn hóa của khu vực.
+        </p>
+
+        <br>
+
+        <h3> Trải nghiệm khám phá</h3>
+        <p>
+            Du khách có thể tìm hiểu địa chất và cảnh quan
+            thông qua các hoạt động tham quan có tổ chức,
+            với sự hướng dẫn của người có chuyên môn.
+        </p>
+
+    </div>
+</section>
+
+<!-- BẢN ĐỒ -->
+<section class="map-section" id="map">
+
+    <h2 class="section-title"> VỊ TRÍ CHƯ BLUK</h2>
+
+    <p>
+        Khám phá khu vực núi lửa Chư B'Luk tại Krông Nô,
+        tỉnh Lâm Đồng.
+    </p>
+
+    <iframe
+        src="https://www.google.com/maps?q=Chu+Bluk+Kr%C3%B4ng+N%C3%B4&output=embed"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+
+    <br><br>
+
+    <a class="btn"
+       href="https://www.google.com/maps/search/?api=1&query=Chu+Bluk+Kr%C3%B4ng+N%C3%B4"
+       target="_blank">
+       Xem bản đồ chi tiết 
+    </a>
+</section>
+
+<!-- BẢO TỒN -->
+<section class="protect" id="protect">
+
+    <h2 class="section-title"> CHUNG TAY BẢO TỒN</h2>
+
+    <div class="protect-text">
+        <p>
+            Chư Bluk không chỉ là một điểm đến hấp dẫn
+            mà còn là kho tàng địa chất và văn hóa quý giá.
+            Bảo vệ nơi đây chính là gìn giữ những câu chuyện
+            hàng triệu năm của thiên nhiên.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Không xả rác</h3>
+                <p>Giữ gìn cảnh quan và môi trường tự nhiên.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Bảo vệ di sản</h3>
+                <p>Không phá hoại cấu trúc đá và hang động.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"></div>
+                <h3>Lan tỏa kiến thức</h3>
+                <p>Giới thiệu giá trị địa chất đến cộng đồng.</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- CHÂN TRANG -->
+<footer>
+
+    <h2> <strong>CHƯ BLUK</strong></h2>
+
+    <p>
+        Viên ngọc địa chất giữa đại ngàn Tây Nguyên.
+    </p>
+
+    <p style="margin-top:12px">
+        Website giới thiệu núi lửa Chư Bluk
+    </p>
+
+    <p>Hoàng Hạnh Như - 12C4</p>
+
+</footer>
+
+</body>
+</html>
